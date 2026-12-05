@@ -1,15 +1,24 @@
 "use client";
 
 import Image from "next/image";
+import type { Language } from "@/content/about";
 import { workItems } from "@/content/work";
 
+const LIGHTBOX_COPY: Record<Language, { prev: string; next: string }> = {
+  EN: { prev: "Prev", next: "Next" },
+  JP: { prev: "前へ", next: "次へ" },
+  ID: { prev: "Sebelumnya", next: "Berikutnya" },
+};
+
 type LightboxProps = {
+  lang: Language;
   index: number;
   onIndex: (i: number) => void;
 };
 
-export default function Lightbox({ index, onIndex }: LightboxProps) {
+export default function Lightbox({ lang, index, onIndex }: LightboxProps) {
   const item = workItems[index];
+  const ui = LIGHTBOX_COPY[lang];
   const total = workItems.length;
   const go = (d: number) => onIndex((index + d + total) % total);
 
@@ -17,7 +26,7 @@ export default function Lightbox({ index, onIndex }: LightboxProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={item.label}
+      aria-label={item.label[lang]}
       className="animate-overlay-in fixed inset-0 z-40 flex flex-col bg-champagne px-[18px] pb-[18px] pt-28 md:px-[clamp(16px,1.1vw,22px)] md:pb-[clamp(16px,1.1vw,22px)] md:pt-[16svh]"
     >
       <div key={index} className="animate-fade-up relative min-h-0 flex-1">
@@ -32,7 +41,7 @@ export default function Lightbox({ index, onIndex }: LightboxProps) {
             className="h-full w-full object-contain"
           />
         ) : (
-          <Image src={item.src} alt={item.label} fill sizes="100vw" className="object-contain" />
+          <Image src={item.src} alt={item.label[lang]} fill sizes="100vw" className="object-contain" />
         )}
       </div>
 
@@ -41,16 +50,16 @@ export default function Lightbox({ index, onIndex }: LightboxProps) {
           {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </span>
         <span className="hidden md:block">
-          {item.label}
+          {item.label[lang]}
           <br />
-          <span className="normal-case opacity-70">{item.caption}</span>
+          <span className="normal-case opacity-70">{item.caption[lang]}</span>
         </span>
         <span className="flex gap-6 justify-self-end">
           <button type="button" onClick={() => go(-1)} className="uppercase transition-colors hover:text-crimson">
-            Prev
+            {ui.prev}
           </button>
           <button type="button" onClick={() => go(1)} className="uppercase transition-colors hover:text-crimson">
-            Next
+            {ui.next}
           </button>
         </span>
       </div>

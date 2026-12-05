@@ -5,9 +5,11 @@ import Header from "@/components/Header";
 import Gallery from "@/components/Gallery";
 import MenuOverlay, { type OverlaySection } from "@/components/MenuOverlay";
 import Lightbox from "@/components/Lightbox";
+import type { Language } from "@/content/about";
 import { workItems } from "@/content/work";
 
 export default function Home() {
+  const [lang, setLang] = useState<Language>("EN");
   const [menu, setMenu] = useState<OverlaySection | null>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [visitKey, setVisitKey] = useState(0);
@@ -58,6 +60,8 @@ export default function Home() {
 
       <Header
         key={`header-${visitKey}`}
+        lang={lang}
+        onLang={setLang}
         overlayOpen={overlayOpen}
         onHome={goHome}
         onMenu={() => setMenu("work")}
@@ -68,6 +72,7 @@ export default function Home() {
 
       <Gallery
         key={`gallery-${visitKey}`}
+        lang={lang}
         onProgress={onProgress}
         onOpen={setLightbox}
         paused={overlayOpen}
@@ -75,6 +80,8 @@ export default function Home() {
 
       {menu !== null && (
         <MenuOverlay
+          lang={lang}
+          onLang={setLang}
           section={menu}
           onSection={setMenu}
           onSelectWork={(i) => {
@@ -84,7 +91,7 @@ export default function Home() {
           onClose={goHome}
         />
       )}
-      {lightbox !== null && <Lightbox index={lightbox} onIndex={setLightbox} />}
+      {lightbox !== null && <Lightbox lang={lang} index={lightbox} onIndex={setLightbox} />}
     </main>
   );
 }

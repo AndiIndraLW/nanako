@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { aboutContent, languages, type Language } from "@/content/about";
 import { workItems } from "@/content/work";
 import CollaborationForm from "@/components/CollaborationForm";
@@ -8,10 +7,39 @@ import CollaborationForm from "@/components/CollaborationForm";
 export type OverlaySection = "work" | "about" | "contact";
 
 type MenuOverlayProps = {
+  lang: Language;
+  onLang: (l: Language) => void;
   section: OverlaySection;
   onSection: (s: OverlaySection) => void;
   onSelectWork: (index: number) => void;
   onClose: () => void;
+};
+
+const OVERLAY_COPY: Record<
+  Language,
+  { selectedWork: string; viewGallery: string; work: string; about: string; contact: string }
+> = {
+  EN: {
+    selectedWork: "Selected Work",
+    viewGallery: "View Gallery",
+    work: "Work",
+    about: "About",
+    contact: "Contact",
+  },
+  JP: {
+    selectedWork: "作品一覧",
+    viewGallery: "ギャラリーを見る",
+    work: "Work",
+    about: "About",
+    contact: "Contact",
+  },
+  ID: {
+    selectedWork: "Karya Pilihan",
+    viewGallery: "Lihat Galeri",
+    work: "Karya",
+    about: "Tentang",
+    contact: "Kontak",
+  },
 };
 
 // TODO: replace with Nanako's real contact details.
@@ -22,30 +50,32 @@ const contacts = [
 ];
 
 export default function MenuOverlay({
+  lang,
+  onLang,
   section,
   onSection,
   onSelectWork,
   onClose,
 }: MenuOverlayProps) {
-  const [lang, setLang] = useState<Language>("EN");
   const t = aboutContent[lang];
+  const ui = OVERLAY_COPY[lang];
 
   const nav: { id: OverlaySection; label: string; jp: string; stroke: string }[] = [
     {
       id: "work",
-      label: "Work",
+      label: ui.work,
       jp: "作品",
       stroke: "M 3 13 C 48 6, 132 4, 216 10",
     },
     {
       id: "about",
-      label: "About",
+      label: ui.about,
       jp: "紹介",
       stroke: "M 4 11 C 62 16, 148 3, 217 12",
     },
     {
       id: "contact",
-      label: "Contact",
+      label: ui.contact,
       jp: "連絡",
       stroke: "M 2 14 C 55 5, 155 14, 218 7",
     },
@@ -130,19 +160,21 @@ export default function MenuOverlay({
                 className="animate-fade-up mb-6 flex items-center justify-between text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]"
                 style={{ animationDelay: "300ms" }}
               >
-                <span className="opacity-60">Selected Work ({workItems.length})</span>
+                <span className="opacity-60">
+                  {ui.selectedWork} ({workItems.length})
+                </span>
                 <button
                   type="button"
                   onClick={onClose}
                   className="uppercase underline underline-offset-4 transition-colors hover:text-crimson"
                 >
-                  View Gallery
+                  {ui.viewGallery}
                 </button>
               </div>
               <ul className="flex flex-col">
                 {workItems.map((item, i) => (
                   <li
-                    key={item.label}
+                    key={item.src}
                     className="animate-fade-up border-t border-rose-gold last:border-b"
                     style={{ animationDelay: `${340 + i * 50}ms` }}
                   >
@@ -156,7 +188,7 @@ export default function MenuOverlay({
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="text-[20px] tracking-[-0.01em] transition-colors group-hover:text-crimson md:text-[clamp(18px,1.5vw,30px)]">
-                          {item.label}
+                          {item.label[lang]}
                         </span>
                       </span>
                       <span className="text-[11px] uppercase opacity-50 transition-colors group-hover:text-crimson md:text-[clamp(11px,0.75vw,14px)]">
@@ -179,7 +211,7 @@ export default function MenuOverlay({
                   <button
                     key={l}
                     type="button"
-                    onClick={() => setLang(l)}
+                    onClick={() => onLang(l)}
                     className={
                       l === lang
                         ? "text-crimson underline underline-offset-4"
