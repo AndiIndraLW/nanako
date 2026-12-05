@@ -236,7 +236,8 @@ export default function Gallery({ lang, onProgress, onOpen, paused = false }: Ga
               aria-hidden={isClone || undefined}
             >
               <figcaption
-                className={`${isInitialVisible ? "animate-caption-in " : ""}mb-[max(10px,1.8svh)] text-[13px] uppercase leading-none md:text-[clamp(12px,0.85vw,17px)]`}
+                title={item.label[lang]}
+                className={`${isInitialVisible ? "animate-caption-in " : ""}mb-[max(10px,1.8svh)] w-0 min-w-full truncate text-[13px] uppercase leading-none md:text-[clamp(12px,0.85vw,17px)]`}
                 style={isInitialVisible ? { animationDelay: `${180 + index * 60}ms` } : undefined}
               >
                 {item.label[lang]}
@@ -272,7 +273,7 @@ export default function Gallery({ lang, onProgress, onOpen, paused = false }: Ga
                       fill
                       draggable={false}
                       loading={isInitialVisible ? "eager" : "lazy"}
-                      fetchPriority={isInitialVisible ? (index === 0 ? "high" : "auto") : "low"}
+                      fetchPriority={isInitialVisible ? (index <= 1 ? "high" : "auto") : "low"}
                       sizes="(min-width: 768px) 28vw, 75vw"
                       className="pointer-events-none object-cover"
                     />

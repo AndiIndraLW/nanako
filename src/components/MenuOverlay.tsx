@@ -1,7 +1,6 @@
 "use client";
 
 import { aboutContent, languages, type Language } from "@/content/about";
-import { workItems } from "@/content/work";
 import CollaborationForm from "@/components/CollaborationForm";
 
 export type OverlaySection = "work" | "about" | "contact";
@@ -41,6 +40,49 @@ const OVERLAY_COPY: Record<
     contact: "Kontak",
   },
 };
+
+const WORK_CATEGORIES: {
+  id: string;
+  label: Record<Language, string>;
+  workIndex: number;
+}[] = [
+  {
+    id: "content-creation",
+    label: {
+      EN: "Content Creation & Storytelling",
+      JP: "コンテンツ制作・ストーリーテリング",
+      ID: "Kreasi Konten & Penceritaan",
+    },
+    workIndex: 0,
+  },
+  {
+    id: "event",
+    label: {
+      EN: "Event",
+      JP: "イベント",
+      ID: "Acara & Event",
+    },
+    workIndex: 1,
+  },
+  {
+    id: "media-entertainment",
+    label: {
+      EN: "Media & Entertainment Appearances",
+      JP: "メディア・エンターテインメント出演",
+      ID: "Penampilan Media & Hiburan",
+    },
+    workIndex: 4,
+  },
+  {
+    id: "brand-collaborations",
+    label: {
+      EN: "Brand Collaborations & Campaigns",
+      JP: "ブランドコラボレーション・キャンペーン",
+      ID: "Kolaborasi Merek & Kampanye",
+    },
+    workIndex: 2,
+  },
+];
 
 // TODO: replace with Nanako's real contact details.
 const contacts = [
@@ -161,7 +203,7 @@ export default function MenuOverlay({
                 style={{ animationDelay: "300ms" }}
               >
                 <span className="opacity-60">
-                  {ui.selectedWork} ({workItems.length})
+                  {ui.selectedWork} ({WORK_CATEGORIES.length})
                 </span>
                 <button
                   type="button"
@@ -172,15 +214,15 @@ export default function MenuOverlay({
                 </button>
               </div>
               <ul className="flex flex-col">
-                {workItems.map((item, i) => (
+                {WORK_CATEGORIES.map((item, i) => (
                   <li
-                    key={item.src}
+                    key={item.id}
                     className="animate-fade-up border-t border-rose-gold last:border-b"
                     style={{ animationDelay: `${340 + i * 50}ms` }}
                   >
                     <button
                       type="button"
-                      onClick={() => onSelectWork(i)}
+                      onClick={() => onSelectWork(item.workIndex)}
                       className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
                     >
                       <span className="flex items-baseline gap-4">
@@ -191,8 +233,11 @@ export default function MenuOverlay({
                           {item.label[lang]}
                         </span>
                       </span>
-                      <span className="text-[11px] uppercase opacity-50 transition-colors group-hover:text-crimson md:text-[clamp(11px,0.75vw,14px)]">
-                        {item.type}
+                      <span
+                        aria-hidden
+                        className="text-[14px] opacity-40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-crimson group-hover:opacity-100"
+                      >
+                        →
                       </span>
                     </button>
                   </li>

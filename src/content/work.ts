@@ -10,23 +10,9 @@ export type WorkItem = {
 export const workItems: WorkItem[] = [
   {
     label: {
-      EN: "Mimosa",
-      JP: "ミモザ",
-      ID: "Mimosa",
-    },
-    caption: {
-      EN: "Portrait series, early spring.",
-      JP: "早春のポートレートシリーズ。",
-      ID: "Seri potret, awal musim semi.",
-    },
-    type: "image",
-    src: "/assets/hero image 2.jpg",
-  },
-  {
-    label: {
-      EN: "What I Do",
-      JP: "活動内容",
-      ID: "Karya & Peran",
+      EN: "Content Creation & Storytelling",
+      JP: "コンテンツ制作・ストーリーテリング",
+      ID: "Kreasi Konten & Penceritaan",
     },
     caption: {
       EN: "Creative direction, fashion modeling & digital visual storytelling.",
@@ -38,23 +24,23 @@ export const workItems: WorkItem[] = [
   },
   {
     label: {
-      EN: "Blue Sky",
-      JP: "青空",
-      ID: "Langit Biru",
+      EN: "Event",
+      JP: "イベント",
+      ID: "Acara & Event",
     },
     caption: {
-      EN: "Everyday moments, shared with the community.",
-      JP: "コミュニティと分かち合う、何気ない日常のひとコマ。",
-      ID: "Momen keseharian yang dibagikan bersama komunitas.",
+      EN: "Live appearances, community gatherings & cultural showcases.",
+      JP: "イベント出演、コミュニティ交流、カルチャーショーケース。",
+      ID: "Penampilan langsung, pertemuan komunitas & pagelaran budaya.",
     },
     type: "image",
     src: "/assets/hero image 1.jpg",
   },
   {
     label: {
-      EN: "Collaboration",
-      JP: "コラボレーション",
-      ID: "Kolaborasi",
+      EN: "Brand Collaborations & Campaigns",
+      JP: "ブランドコラボレーション・キャンペーン",
+      ID: "Kolaborasi Merek & Kampanye",
     },
     caption: {
       EN: "Brand partnerships, commercial campaigns & editorial projects.",
@@ -80,9 +66,9 @@ export const workItems: WorkItem[] = [
   },
   {
     label: {
-      EN: "Highlights",
-      JP: "ハイライト",
-      ID: "Sorotan",
+      EN: "Media & Entertainment Appearances",
+      JP: "メディア・エンターテインメント出演",
+      ID: "Penampilan Media & Hiburan",
     },
     caption: {
       EN: "Runway appearances, media features & curated moments.",
@@ -91,19 +77,5 @@ export const workItems: WorkItem[] = [
     },
     type: "video",
     src: "/assets/video hero 3.mp4",
-  },
-  {
-    label: {
-      EN: "First Snow",
-      JP: "初雪",
-      ID: "Salju Pertama",
-    },
-    caption: {
-      EN: "Winter diary.",
-      JP: "冬のダイアリー。",
-      ID: "Catatan musim dingin.",
-    },
-    type: "image",
-    src: "/assets/hero image 3.jpg",
   },
 ];
