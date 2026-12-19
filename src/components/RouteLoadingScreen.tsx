@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLanguage } from "@/context/LanguageContext";
 
 const ROUTE_START_EVENT = "nanako:route-start";
 const MIN_DISPLAY_MS = 380;
@@ -16,7 +15,6 @@ export function startRouteLoading() {
 
 export default function RouteLoadingScreen() {
   const pathname = usePathname();
-  const { lang } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   const prevPathnameRef = useRef(pathname);
@@ -144,10 +142,6 @@ export default function RouteLoadingScreen() {
         <div className="relative h-[1.5px] w-28 overflow-hidden bg-rose-gold/65">
           <span className="animate-loader-slide absolute inset-y-0 left-0 w-1/2 bg-crimson" />
         </div>
-
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-burgundy/60">
-          {lang === "JP" ? "読み込み中" : "Memuat"}
-        </span>
       </div>
     </div>
   );
