@@ -11,6 +11,7 @@ import Header from "@/components/Header";
 import MenuOverlay, { type OverlaySection } from "@/components/MenuOverlay";
 import CollaborationForm from "@/components/CollaborationForm";
 import SocialBar from "@/components/SocialBar";
+import { startRouteLoading } from "@/components/RouteLoadingScreen";
 
 const WORK_DETAIL_COPY: Record<
   Language,
@@ -118,10 +119,12 @@ export default function WorkDetail({ index }: WorkDetailProps) {
         return;
       }
       if (e.key === "ArrowRight") {
-        router.push(`/work/${nextItem.slug}`, { transitionTypes: ["nav-forward"] });
+        startRouteLoading();
+        router.push(`/work/${nextItem.slug}`);
       }
       if (e.key === "ArrowLeft") {
-        router.push(`/work/${prevItem.slug}`, { transitionTypes: ["nav-back"] });
+        startRouteLoading();
+        router.push(`/work/${prevItem.slug}`);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -423,7 +426,10 @@ export default function WorkDetail({ index }: WorkDetailProps) {
           section={menu}
           onSection={setMenu}
           onSelectWork={closeMenu}
-          onClose={() => router.push("/", { transitionTypes: ["nav-back"] })}
+          onClose={() => {
+            startRouteLoading();
+            router.push("/");
+          }}
         />
       )}
     </div>

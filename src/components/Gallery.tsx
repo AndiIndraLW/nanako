@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { Language } from "@/content/about";
 import { workItems } from "@/content/work";
+import { startRouteLoading } from "@/components/RouteLoadingScreen";
 
 const COPIES = 3;
 const loop = Array.from({ length: COPIES }, () => workItems).flat();
@@ -254,7 +255,8 @@ export default function Gallery({ lang, onProgress, paused = false }: GalleryPro
                 tabIndex={isClone ? -1 : 0}
                 onClick={() => {
                   if (dragDistRef.current < 6) {
-                    router.push(`/work/${item.slug}`, { transitionTypes: ["nav-forward"] });
+                    startRouteLoading();
+                    router.push(`/work/${item.slug}`);
                   }
                 }}
                 aria-label={`${ui.openPrefix}${item.label[lang]}`}

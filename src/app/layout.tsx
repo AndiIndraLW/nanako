@@ -6,6 +6,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
+import RouteLoadingScreen from "@/components/RouteLoadingScreen";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -45,7 +46,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakarta.variable} ${cormorant.variable} ${dmMono.variable} ${signature.variable} h-full antialiased`}
     >
       <body className="h-full">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          {children}
+          <RouteLoadingScreen />
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -8,6 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import MenuOverlay, { type OverlaySection } from "@/components/MenuOverlay";
 import AudienceSnapshot from "@/components/AudienceSnapshot";
+import { startRouteLoading } from "@/components/RouteLoadingScreen";
 
 const COPY: Record<
   Language,
@@ -172,7 +173,10 @@ export default function MediaKitSheet() {
             section={menu}
             onSection={setMenu}
             onSelectWork={closeMenu}
-            onClose={() => router.push("/", { transitionTypes: ["nav-back"] })}
+            onClose={() => {
+              startRouteLoading();
+              router.push("/");
+            }}
           />
         </div>
       )}
