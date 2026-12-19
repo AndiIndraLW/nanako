@@ -33,10 +33,31 @@ const signature = Pinyon_Script({
   subsets: ["latin"],
 });
 
+const OG_IMAGE = {
+  url: "/assets/hero%20image%201.jpg",
+  width: 3024,
+  height: 4032,
+  alt: "柴崎七虹 · Nanako Shibasaki",
+};
+
 export const metadata: Metadata = {
   title: "柴崎七虹 · Nanako Shibasaki",
   description:
     "柴崎七虹（Nanako Shibasaki）— 日本とインドネシアを繋ぐクリエイティブディレクション・モデル・ビジュアル表現。",
+  openGraph: {
+    title: "柴崎七虹 · Nanako Shibasaki",
+    description:
+      "柴崎七虹（Nanako Shibasaki）— 日本とインドネシアを繋ぐクリエイティブディレクション・モデル・ビジュアル表現。",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "柴崎七虹 · Nanako Shibasaki",
+    description:
+      "柴崎七虹（Nanako Shibasaki）— 日本とインドネシアを繋ぐクリエイティブディレクション・モデル・ビジュアル表現。",
+    images: [OG_IMAGE.url],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
