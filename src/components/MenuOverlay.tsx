@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { aboutContent, languages, type Language } from "@/content/about";
+import type { Language } from "@/content/about";
 import { contactEmail, socialPlatforms } from "@/content/profile";
-import { workItems } from "@/content/work";
+import AboutNanakoView from "@/components/AboutNanakoView";
 import CollaborationForm from "@/components/CollaborationForm";
-import AudienceSnapshot from "@/components/AudienceSnapshot";
-import PressKit from "@/components/PressKit";
 
-export type OverlaySection = "work" | "about" | "media-kit" | "contact";
+export type OverlaySection = "work" | "about" | "contact";
 
 type MenuOverlayProps = {
   lang: Language;
@@ -22,92 +20,74 @@ type MenuOverlayProps = {
 const OVERLAY_COPY: Record<
   Language,
   {
-    selectedWork: string;
-    viewGallery: string;
     work: string;
     about: string;
-    mediaKit: string;
-    mediaKitHeading: string;
     contact: string;
     menuAria: string;
     sectionsAria: string;
-    socialAria: string;
   }
 > = {
   JP: {
-    selectedWork: "作品一覧",
-    viewGallery: "ギャラリーを見る",
     work: "作品",
     about: "紹介",
-    mediaKit: "媒体資料",
-    mediaKitHeading: "メディアキット・プレス",
     contact: "問合せ",
     menuAria: "メニュー",
     sectionsAria: "セクション",
-    socialAria: "公式SNS",
   },
   ID: {
-    selectedWork: "Karya Pilihan",
-    viewGallery: "Lihat Galeri",
     work: "Karya",
     about: "Tentang",
-    mediaKit: "Media Kit",
-    mediaKitHeading: "Media Kit & Pers",
     contact: "Kontak",
     menuAria: "Menu",
     sectionsAria: "Bagian",
-    socialAria: "Profil Sosial",
   },
 };
 
 const WORK_CATEGORIES: {
   id: string;
+  slug: string;
   label: Record<Language, string>;
-  workIndex: number;
 }[] = [
   {
     id: "content-creation",
+    slug: "content-creation-storytelling",
     label: {
       JP: "コンテンツ制作・ストーリーテリング",
       ID: "Kreasi Konten & Penceritaan",
     },
-    workIndex: 0,
   },
   {
     id: "event",
+    slug: "event",
     label: {
       JP: "イベント",
       ID: "Acara & Event",
     },
-    workIndex: 1,
   },
   {
     id: "media-entertainment",
+    slug: "media-entertainment",
     label: {
       JP: "メディア・エンターテインメント出演",
       ID: "Penampilan Media & Hiburan",
     },
-    workIndex: 4,
   },
   {
     id: "brand-collaborations",
+    slug: "brand-collaborations",
     label: {
       JP: "ブランドコラボレーション・キャンペーン",
       ID: "Kolaborasi Merek & Kampanye",
     },
-    workIndex: 2,
   },
 ];
 
 export default function MenuOverlay({
   lang,
-  onLang,
   section,
   onSection,
   onSelectWork,
-  onClose,
 }: MenuOverlayProps) {
-  const t = aboutContent[lang];
   const ui = OVERLAY_COPY[lang];
 
   const contacts = [
@@ -137,12 +117,6 @@ export default function MenuOverlay({
       label: ui.about,
       jp: "紹介",
       stroke: "M 4 11 C 62 16, 148 3, 217 12",
-    },
-    {
-      id: "media-kit",
-      label: ui.mediaKit,
-      jp: "資料",
-      stroke: "M 3 12 C 66 5, 142 15, 216 9",
     },
     {
       id: "contact",
@@ -223,7 +197,7 @@ export default function MenuOverlay({
           key={section}
           role="tabpanel"
           aria-label={section}
-          className="max-w-[56ch] text-[15px] leading-[1.45] md:text-[clamp(14px,1vw,19px)]"
+          className={`${section === "about" ? "max-w-3xl" : "max-w-[56ch]"} text-[15px] leading-[1.45] md:text-[clamp(14px,1vw,19px)]`}
         >
           {section === "work" && (
             <div>
@@ -231,16 +205,7 @@ export default function MenuOverlay({
                 className="animate-fade-up mb-6 flex items-center justify-between text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]"
                 style={{ animationDelay: "300ms" }}
               >
-                <span className="opacity-60">
-                  {ui.selectedWork} ({WORK_CATEGORIES.length})
-                </span>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="uppercase underline underline-offset-4 transition-colors hover:text-crimson"
-                >
-                  {ui.viewGallery}
-                </button>
+                <span className="opacity-60">{ui.work}</span>
               </div>
               <ul className="flex flex-col">
                 {WORK_CATEGORIES.map((item, i) => (
@@ -250,18 +215,13 @@ export default function MenuOverlay({
                     style={{ animationDelay: `${340 + i * 50}ms` }}
                   >
                     <Link
-                      href={`/work/${workItems[item.workIndex].slug}`}
+                      href={`/work/${item.slug}`}
                       transitionTypes={["nav-forward"]}
                       onClick={onSelectWork}
                       className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
                     >
-                      <span className="flex items-baseline gap-4">
-                        <span className="text-[12px] tabular-nums opacity-50">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="text-[20px] tracking-[-0.01em] transition-colors group-hover:text-crimson md:text-[clamp(18px,1.5vw,30px)]">
-                          {item.label[lang]}
-                        </span>
+                      <span className="text-[20px] tracking-[-0.01em] transition-colors group-hover:text-crimson md:text-[clamp(18px,1.5vw,30px)]">
+                        {item.label[lang]}
                       </span>
                       <span
                         aria-hidden
@@ -277,121 +237,10 @@ export default function MenuOverlay({
           )}
 
           {section === "about" && (
-            <>
-              <div
-                className="animate-fade-up mb-8 flex gap-4 text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]"
-                style={{ animationDelay: "350ms" }}
-              >
-                {languages.map((l) => (
-                  <button
-                    key={l}
-                    type="button"
-                    onClick={() => onLang(l)}
-                    className={
-                      l === lang
-                        ? "text-crimson underline underline-offset-4"
-                        : "opacity-50 transition-colors hover:text-crimson hover:opacity-100"
-                    }
-                  >
-                    {l}
-                  </button>
-                ))}
-              </div>
-              <p
-                className="animate-fade-up mb-8 text-[22px] leading-[1.2] tracking-[-0.01em] md:text-[clamp(20px,1.8vw,36px)]"
-                style={{ animationDelay: "420ms" }}
-              >
-                {t.lead}
-              </p>
-              <nav
-                aria-label={ui.socialAria}
-                className="animate-fade-up mb-10 border-y border-rose-gold py-4"
-                style={{ animationDelay: "460ms" }}
-              >
-                <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] md:text-[12px]">
-                  {socialPlatforms.map((platform) => (
-                    <li key={platform.id}>
-                      <a
-                        href={platform.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group inline-flex items-baseline gap-1.5 text-burgundy/85 transition-colors hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
-                      >
-                        <span>{platform.name}</span>
-                        <span className="text-burgundy/45 tabular-nums transition-colors group-hover:text-crimson/70">
-                          {platform.followers}
-                        </span>
-                        <span aria-hidden className="text-[10px] opacity-55">
-                          ↗
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              {[
-                [t.whoTitle, t.whoText],
-                [t.whyTitle, t.whyText],
-                [t.relatableTitle, t.relatableText],
-              ].map(([title, text], i) => (
-                <div
-                  key={title}
-                  className="animate-fade-up mb-8"
-                  style={{ animationDelay: `${500 + i * 70}ms` }}
-                >
-                  <h3 className="mb-2 text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]">
-                    {title}
-                  </h3>
-                  <p className="opacity-80">{text}</p>
-                </div>
-              ))}
-              <blockquote
-                className="animate-fade-up mt-12 border-t border-rose-gold pt-6 text-[18px] italic md:text-[clamp(16px,1.3vw,24px)]"
-                style={{ animationDelay: "720ms" }}
-              >
-                {t.quote}
-                <footer className="mt-3 text-[12px] not-italic uppercase opacity-60">
-                  — Nanako Shibasaki · {t.kanji}
-                </footer>
-              </blockquote>
-            </>
-          )}
-
-          {section === "media-kit" && (
-            <div className="flex flex-col gap-10">
-              <div
-                className="animate-fade-up flex items-center justify-between text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]"
-                style={{ animationDelay: "300ms" }}
-              >
-                <span className="opacity-60">{ui.mediaKitHeading}</span>
-                <div className="flex gap-3">
-                  {languages.map((l) => (
-                    <button
-                      key={l}
-                      type="button"
-                      onClick={() => onLang(l)}
-                      className={
-                        l === lang
-                          ? "text-crimson underline underline-offset-4"
-                          : "opacity-50 transition-colors hover:text-crimson hover:opacity-100"
-                      }
-                    >
-                      {l}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="animate-fade-up" style={{ animationDelay: "360ms" }}>
-                <AudienceSnapshot
-                  lang={lang}
-                  onRequestRateCard={() => onSection("contact")}
-                  onNavigate={onSelectWork}
-                />
-              </div>
-              <div className="animate-fade-up" style={{ animationDelay: "430ms" }}>
-                <PressKit lang={lang} />
-              </div>
-            </div>
+            <AboutNanakoView
+              lang={lang}
+              onNavigate={onSelectWork}
+            />
           )}
 
           {section === "contact" && (

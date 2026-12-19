@@ -6,8 +6,6 @@ export type SocialPlatform = {
   handle: string;
   href: string;
   followers: string;
-  avgViews: string;
-  engagement: string;
 };
 
 export type DemographicItem = {
@@ -40,8 +38,6 @@ export const socialPlatforms: SocialPlatform[] = [
     handle: "@nanakoshibasaki",
     href: "https://tiktok.com/@nanakoshibasaki",
     followers: "1.2M",
-    avgViews: "420K",
-    engagement: "9.2%",
   },
   {
     id: "instagram",
@@ -49,8 +45,6 @@ export const socialPlatforms: SocialPlatform[] = [
     handle: "@nanakoshibasaki",
     href: "https://instagram.com/nanakoshibasaki",
     followers: "380K",
-    avgViews: "145K",
-    engagement: "6.8%",
   },
   {
     id: "youtube",
@@ -58,46 +52,10 @@ export const socialPlatforms: SocialPlatform[] = [
     handle: "@nanakoshibasaki",
     href: "https://youtube.com/@nanakoshibasaki",
     followers: "140K",
-    avgViews: "95K",
-    engagement: "7.4%",
   },
 ];
 
 export const audienceMetrics = {
-  asOf: {
-    ID: "Ringkasan · Q4 2026",
-    JP: "データ時点 · 2026年Q4",
-  } satisfies Record<Language, string>,
-  highlights: [
-    {
-      value: "1.7M+",
-      label: {
-        ID: "Total Jangkauan",
-        JP: "総フォロワー数",
-      },
-    },
-    {
-      value: "8.4%",
-      label: {
-        ID: "Rata-rata Interaksi",
-        JP: "平均エンゲージメント",
-      },
-    },
-    {
-      value: "18M+",
-      label: {
-        ID: "Tayangan Bulanan",
-        JP: "月間総再生数",
-      },
-    },
-    {
-      value: "JP · ID",
-      label: {
-        ID: "Bahasa Aktif",
-        JP: "対応言語",
-      },
-    },
-  ] as { value: string; label: Record<Language, string> }[],
   regions: [
     {
       label: { ID: "Indonesia", JP: "インドネシア" },

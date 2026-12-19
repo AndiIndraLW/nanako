@@ -10,8 +10,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import MenuOverlay, { type OverlaySection } from "@/components/MenuOverlay";
 import CollaborationForm from "@/components/CollaborationForm";
-import AudienceSnapshot from "@/components/AudienceSnapshot";
-import PressKit from "@/components/PressKit";
 import SocialBar from "@/components/SocialBar";
 
 const WORK_DETAIL_COPY: Record<
@@ -328,14 +326,6 @@ export default function WorkDetail({ index }: WorkDetailProps) {
           </div>
         </section>
 
-        {/* Section 3b: Audience & Press Kit on the About Nanako detail page */}
-        {item.slug === "about-nanako" && (
-          <div className="animate-fade-up flex flex-col gap-12 md:gap-14" style={{ animationDelay: "310ms" }}>
-            <AudienceSnapshot lang={lang} onRequestRateCard={openForm} />
-            <PressKit lang={lang} />
-          </div>
-        )}
-
         {/* Section 4: Collaboration CTA -> unfolds smoothly into multi-step postcard form */}
         <section
           ref={ctaRef}
@@ -423,7 +413,7 @@ export default function WorkDetail({ index }: WorkDetailProps) {
           </div>
         </section>
 
-        <SocialBar lang={lang} variant="footer" onMediaKit={() => setMenu("media-kit")} />
+        <SocialBar lang={lang} variant="footer" />
       </main>
 
       {menu !== null && (

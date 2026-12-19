@@ -36,9 +36,10 @@ const COPY: Record<
 
 type PressKitProps = {
   lang: Language;
+  showPhotos?: boolean;
 };
 
-export default function PressKit({ lang }: PressKitProps) {
+export default function PressKit({ lang, showPhotos = true }: PressKitProps) {
   const [copied, setCopied] = useState(false);
   const t = COPY[lang];
   const bio = pressKitContent.shortBio[lang];
@@ -69,7 +70,7 @@ export default function PressKit({ lang }: PressKitProps) {
       </h3>
 
       {/* Copyable Official Bio */}
-      <div className="mb-8 border border-rose-gold/80 bg-ivory/75 p-5">
+      <div className={`${showPhotos ? "mb-8 " : ""}border border-rose-gold/80 bg-ivory/75 p-5`}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-burgundy/60">
             {t.bioLabel}
@@ -89,36 +90,38 @@ export default function PressKit({ lang }: PressKitProps) {
       </div>
 
       {/* High-Res Press Portraits */}
-      <div>
-        <h4 className="mb-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-burgundy/65">
-          {t.photosLabel}
-        </h4>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {pressKitContent.photos.map((photo) => (
-            <li key={photo.id} className="group flex flex-col">
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-rose-gold/80 bg-ivory/60">
-                <Image
-                  src={photo.src}
-                  alt={photo.label[lang]}
-                  fill
-                  sizes="(min-width: 768px) 14vw, 42vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                />
-              </div>
-              <div className="mt-2 flex items-baseline justify-between gap-2">
-                <span className="truncate text-[12px] text-burgundy/80">{photo.label[lang]}</span>
-                <a
-                  href={photo.src}
-                  download={photo.filename}
-                  className="shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] text-crimson underline underline-offset-4 transition-colors hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
-                >
-                  {t.download} ↓
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {showPhotos && (
+        <div>
+          <h4 className="mb-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-burgundy/65">
+            {t.photosLabel}
+          </h4>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {pressKitContent.photos.map((photo) => (
+              <li key={photo.id} className="group flex flex-col">
+                <div className="relative aspect-[4/5] w-full overflow-hidden border border-rose-gold/80 bg-ivory/60">
+                  <Image
+                    src={photo.src}
+                    alt={photo.label[lang]}
+                    fill
+                    sizes="(min-width: 768px) 14vw, 42vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="mt-2 flex items-baseline justify-between gap-2">
+                  <span className="truncate text-[12px] text-burgundy/80">{photo.label[lang]}</span>
+                  <a
+                    href={photo.src}
+                    download={photo.filename}
+                    className="shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] text-crimson underline underline-offset-4 transition-colors hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+                  >
+                    {t.download} ↓
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

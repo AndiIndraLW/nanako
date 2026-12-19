@@ -174,11 +174,8 @@ export default function Header({
                 <button
                   type="button"
                   onClick={onMenu}
-                  className="header-nav-link group inline-flex items-baseline gap-1.5 py-1 leading-none transition-colors duration-300 hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
+                  className="header-nav-link group inline-flex items-baseline py-1 leading-none transition-colors duration-300 hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
                 >
-                  <span className="hidden font-mono text-[0.6rem] tracking-[0.1em] text-crimson/65 transition-colors group-hover:text-crimson sm:inline">
-                    01
-                  </span>
                   <span className="font-display text-[clamp(1.05rem,0.92rem+0.45vw,1.4rem)] font-medium italic tracking-[0.02em]">
                     {t.menu}
                   </span>
@@ -186,11 +183,8 @@ export default function Header({
                 <button
                   type="button"
                   onClick={onContact}
-                  className="header-nav-link group hidden items-baseline gap-1.5 py-1 leading-none transition-colors duration-300 hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson md:inline-flex"
+                  className="header-nav-link group hidden items-baseline py-1 leading-none transition-colors duration-300 hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson md:inline-flex"
                 >
-                  <span className="hidden font-mono text-[0.6rem] tracking-[0.1em] text-crimson/65 transition-colors group-hover:text-crimson sm:inline">
-                    02
-                  </span>
                   <span className="font-display text-[clamp(1.05rem,0.92rem+0.45vw,1.4rem)] font-medium italic tracking-[0.02em]">
                     {t.contact}
                   </span>

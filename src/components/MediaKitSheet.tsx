@@ -9,7 +9,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import MenuOverlay, { type OverlaySection } from "@/components/MenuOverlay";
 import AudienceSnapshot from "@/components/AudienceSnapshot";
-import PressKit from "@/components/PressKit";
 
 const COPY: Record<
   Language,
@@ -143,13 +142,7 @@ export default function MediaKitSheet() {
           <AudienceSnapshot
             lang={lang}
             showMediaKitLink={false}
-            onRequestRateCard={() => setMenu("contact")}
           />
-        </div>
-
-        {/* Press Kit & Official Bio */}
-        <div className="animate-fade-up" style={{ animationDelay: "200ms" }}>
-          <PressKit lang={lang} />
         </div>
 
         {/* Direct Contact Strip */}

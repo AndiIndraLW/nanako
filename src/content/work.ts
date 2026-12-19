@@ -197,63 +197,6 @@ export const workItems: WorkItem[] = [
     ],
   },
   {
-    slug: "about-nanako",
-    label: {
-      JP: "ナナコについて",
-      ID: "Tentang Nanako",
-    },
-    caption: {
-      JP: "日本とインドネシアを繋ぐ、クリエイティブな架け橋。",
-      ID: "Jembatan kreatif antara Jepang dan Indonesia.",
-    },
-    description: {
-      JP: [
-        "日本で演技を学び、インドネシア語を流暢に操りながらジャワ語・スンダ語・バリ語も交えて交流するナナコ。日々の発見やローカルグルメ、異文化の温もりを発信しています。",
-        "二つの文化が心を開いて出会う瞬間の美しさと、等身大のやさしさを大切に活動を続けています。",
-      ],
-      ID: [
-        "Berbekal pendidikan seni peran di Jepang dan kefasihan berbahasa Indonesia—sering menyapa dengan logat Jawa, Sunda, dan Bali—Nanako membagikan keceriaan keseharian, kuliner lokal, dan kisah lintas budaya.",
-        "Karyanya merayakan rasa ingin tahu, ketulusan, dan keindahan sederhana saat dua budaya saling menyapa dengan hati terbuka.",
-      ],
-    },
-    type: "image",
-    src: "/assets/about me.jpg",
-    gallery: [
-      {
-        type: "video",
-        src: "/assets/video hero 1.mp4",
-        alt: {
-          JP: "パーソナル・モーションリール",
-          ID: "Cuplikan personal dalam gerak",
-        },
-      },
-      {
-        type: "image",
-        src: "/assets/hero image 1.jpg",
-        alt: {
-          JP: "何気ない日常のひとコマ",
-          ID: "Momen keseharian di luar ruang",
-        },
-      },
-      {
-        type: "image",
-        src: "/assets/hero image 3.jpg",
-        alt: {
-          JP: "日本の冬に撮影したポートレート",
-          ID: "Potret musim dingin di Jepang",
-        },
-      },
-      {
-        type: "video",
-        src: "/assets/video hero 2.mp4",
-        alt: {
-          JP: "クリエイティブディレクション映像",
-          ID: "Reel arahan kreatif",
-        },
-      },
-    ],
-  },
-  {
     slug: "media-entertainment",
     label: {
       JP: "メディア・エンターテインメント出演",
@@ -311,3 +254,61 @@ export const workItems: WorkItem[] = [
     ],
   },
 ];
+
+export const aboutNanakoItem: WorkItem = {
+  slug: "about-nanako",
+  label: {
+    JP: "ナナコについて",
+    ID: "Tentang Nanako",
+  },
+  caption: {
+    JP: "日本とインドネシアを繋ぐ、クリエイティブな架け橋。",
+    ID: "Jembatan kreatif antara Jepang dan Indonesia.",
+  },
+  description: {
+    JP: [
+      "日本で演技を学び、インドネシア語を流暢に操りながらジャワ語・スンダ語・バリ語も交えて交流するナナコ。日々の発見やローカルグルメ、異文化の温もりを発信しています。",
+      "二つの文化が心を開いて出会う瞬間の美しさと、等身大のやさしさを大切に活動を続けています。",
+    ],
+    ID: [
+      "Berbekal pendidikan seni peran di Jepang dan kefasihan berbahasa Indonesia—sering menyapa dengan logat Jawa, Sunda, dan Bali—Nanako membagikan keceriaan keseharian, kuliner lokal, dan kisah lintas budaya.",
+      "Karyanya merayakan rasa ingin tahu, ketulusan, dan keindahan sederhana saat dua budaya saling menyapa dengan hati terbuka.",
+    ],
+  },
+  type: "image",
+  src: "/assets/about me.jpg",
+  gallery: [
+    {
+      type: "video",
+      src: "/assets/video hero 1.mp4",
+      alt: {
+        JP: "パーソナル・モーションリール",
+        ID: "Cuplikan personal dalam gerak",
+      },
+    },
+    {
+      type: "image",
+      src: "/assets/hero image 1.jpg",
+      alt: {
+        JP: "何気ない日常のひとコマ",
+        ID: "Momen keseharian di luar ruang",
+      },
+    },
+    {
+      type: "image",
+      src: "/assets/hero image 3.jpg",
+      alt: {
+        JP: "日本の冬に撮影したポートレート",
+        ID: "Potret musim dingin di Jepang",
+      },
+    },
+    {
+      type: "video",
+      src: "/assets/video hero 2.mp4",
+      alt: {
+        JP: "クリエイティブディレクション映像",
+        ID: "Reel arahan kreatif",
+      },
+    },
+  ],
+};
