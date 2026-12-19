@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Language } from "@/content/about";
@@ -13,7 +12,6 @@ import AudienceSnapshot from "@/components/AudienceSnapshot";
 const COPY: Record<
   Language,
   {
-    back: string;
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -23,24 +21,22 @@ const COPY: Record<
   }
 > = {
   ID: {
-    back: "Kembali ke Galeri",
     eyebrow: "Media Kit Resmi · Pers",
     title: "Nanako Shibasaki",
     subtitle:
       "Ringkasan audiens, demografi lintas budaya, bio resmi pers, dan foto resolusi tinggi untuk merek, agensi, serta penyelenggara acara.",
     printBtn: "Simpan PDF / Cetak",
     inquireBtn: "Mulai Kolaborasi",
-    directContact: "Kontak Langsung & Kanal",
+    directContact: "Kontak",
   },
   JP: {
-    back: "ギャラリーに戻る",
     eyebrow: "公式メディアキット・プレス",
     title: "柴崎七虹 · Nanako Shibasaki",
     subtitle:
       "ブランド担当者・代理店・メディア関係者向けのオーディエンス実績、視聴者属性、公式プロフィール、宣材写真一覧。",
     printBtn: "PDF保存 / 印刷",
     inquireBtn: "お仕事のご相談",
-    directContact: "お問い合わせ・公式SNS",
+    directContact: "お問い合わせ",
   },
 };
 
@@ -90,19 +86,8 @@ export default function MediaKitSheet() {
       </div>
 
       <main className="mx-auto flex w-full max-w-[1040px] flex-col gap-12 px-[18px] pb-20 pt-28 md:gap-14 md:px-[clamp(1.25rem,3vw,3rem)] md:pb-24 md:pt-[15svh] print:max-w-none print:gap-8 print:p-6">
-        {/* Top bar & Title */}
+        {/* Title */}
         <section className="animate-fade-up flex flex-col gap-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rose-gold pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-burgundy/70 print:hidden">
-            <Link
-              href="/"
-              transitionTypes={["nav-back"]}
-              className="transition-colors hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
-            >
-              ← {t.back}
-            </Link>
-            <span>{t.eyebrow}</span>
-          </div>
-
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-[54ch]">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-crimson/90">

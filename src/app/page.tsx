@@ -16,9 +16,8 @@ export default function Home() {
 
   const overlayOpen = menu !== null;
 
-  const goHome = useCallback(() => {
+  const closeMenu = useCallback(() => {
     setMenu(null);
-    setVisitKey((k) => k + 1);
   }, []);
 
   const onProgress = useCallback((p: number) => {
@@ -27,11 +26,11 @@ export default function Home() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && menu !== null) goHome();
+      if (e.key === "Escape" && menu !== null) closeMenu();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menu, goHome]);
+  }, [menu, closeMenu]);
 
   useEffect(() => {
     const onPageShow = (e: PageTransitionEvent) => {
@@ -53,10 +52,10 @@ export default function Home() {
           lang={lang}
           onLang={setLang}
           overlayOpen={overlayOpen}
-          onHome={goHome}
+          onHome={closeMenu}
           onMenu={() => setMenu("work")}
           onContact={() => setMenu("contact")}
-          onClose={goHome}
+          onClose={closeMenu}
           dialRef={dialRef}
         />
 
@@ -76,7 +75,7 @@ export default function Home() {
             section={menu}
             onSection={setMenu}
             onSelectWork={() => setMenu(null)}
-            onClose={goHome}
+            onClose={closeMenu}
           />
         )}
       </main>

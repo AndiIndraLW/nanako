@@ -27,7 +27,7 @@ export default function MobileHeroIntro({ lang }: MobileHeroIntroProps) {
       className="flex min-h-0 flex-1 flex-col justify-center gap-4 px-[clamp(1rem,4vw,1.5rem)] pb-2 md:hidden"
     >
       <p
-        className="animate-fade-up font-display text-[clamp(1.8rem,7.6vw,2.35rem)] font-normal italic leading-[1.12] tracking-[-0.015em] text-burgundy"
+        className="animate-fade-up font-display text-[clamp(1.25rem,5.2vw,1.6rem)] font-normal italic leading-[1.25] tracking-[-0.01em] text-burgundy"
         style={{ animationDelay: "60ms" }}
       >
         {t.statement}

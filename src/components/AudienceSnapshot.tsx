@@ -12,11 +12,11 @@ const COPY: Record<
   }
 > = {
   ID: {
-    eyebrow: "Audiens & Jangkauan",
+    eyebrow: "Audiens",
     openMediaKit: "Buka Media Kit (PDF)",
   },
   JP: {
-    eyebrow: "オーディエンス・実績",
+    eyebrow: "オーディエンス",
     openMediaKit: "メディアキット (PDF)",
   },
 };
