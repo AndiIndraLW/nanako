@@ -205,6 +205,73 @@ body {
   transform-origin: left center;
 }
 
+/* Postcard-unfold reveal when CTA morphs into the multi-step form */
+@keyframes postcardUnfold {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) rotateX(-5deg) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.cta-shell {
+  perspective: 1200px;
+}
+
+.animate-postcard-unfold {
+  transform-origin: top center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: postcardUnfold 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+/* Directional slide between multi-step form pages */
+@keyframes stepSlideNext {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stepSlidePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-step-next {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: stepSlideNext 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+.animate-step-prev {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: stepSlidePrev 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+/* Hide scrollbars on horizontal snap carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-overlay-in,
   .animate-draw-stroke,
@@ -219,5 +286,132 @@ body {
   }
   .header-nav-link::after {
     transition: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Smooth View Transitions between routes */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pageSlideOutLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-44px, 0, 0);
+  }
+}
+
+@keyframes pageSlideInRight {
+  from {
+    transform: translate3d(44px, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pageSlideOutRight {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(44px, 0, 0);
+  }
+}
+
+@keyframes pageSlideInLeft {
+  from {
+    transform: translate3d(-44px, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page-forward) {
+    animation:
+      200ms cubic-bezier(0.4, 0, 1, 1) both pageFadeOut,
+      360ms cubic-bezier(0.16, 1, 0.3, 1) both pageSlideOutLeft;
+  }
+
+  ::view-transition-new(.page-forward) {
+    animation:
+      280ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both pageFadeIn,
+      440ms cubic-bezier(0.16, 1, 0.3, 1) both pageSlideInRight;
+  }
+
+  ::view-transition-old(.page-back) {
+    animation:
+      200ms cubic-bezier(0.4, 0, 1, 1) both pageFadeOut,
+      360ms cubic-bezier(0.16, 1, 0.3, 1) both pageSlideOutRight;
+  }
+
+  ::view-transition-new(.page-back) {
+    animation:
+      280ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both pageFadeIn,
+      440ms cubic-bezier(0.16, 1, 0.3, 1) both pageSlideInLeft;
+  }
+
+  ::view-transition-old(.page-crossfade) {
+    animation: 180ms cubic-bezier(0.4, 0, 1, 1) both pageFadeOut;
+  }
+
+  ::view-transition-new(.page-crossfade) {
+    animation: 280ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both pageFadeIn;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .animate-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

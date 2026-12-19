@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { Language } from "@/content/about";
 import { workItems } from "@/content/work";
@@ -8,15 +9,21 @@ import { workItems } from "@/content/work";
 const COPIES = 3;
 const loop = Array.from({ length: COPIES }, () => workItems).flat();
 
+const GALLERY_COPY: Record<Language, { label: string; openPrefix: string }> = {
+  JP: { label: "作品一覧", openPrefix: "開く：" },
+  ID: { label: "Karya Pilihan", openPrefix: "Buka " },
+};
+
 type GalleryProps = {
   lang: Language;
   /** Called every frame with loop progress in [0, 1). Mutate the DOM, don't set state. */
   onProgress?: (progress: number) => void;
-  onOpen?: (index: number) => void;
   paused?: boolean;
 };
 
-export default function Gallery({ lang, onProgress, onOpen, paused = false }: GalleryProps) {
+export default function Gallery({ lang, onProgress, paused = false }: GalleryProps) {
+  const router = useRouter();
+  const ui = GALLERY_COPY[lang];
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
@@ -217,7 +224,7 @@ export default function Gallery({ lang, onProgress, onOpen, paused = false }: Ga
       ref={viewportRef}
       className="relative w-full cursor-grab touch-none select-none overflow-hidden"
       aria-roledescription="carousel"
-      aria-label="Selected work"
+      aria-label={ui.label}
     >
       <div
         ref={trackRef}
@@ -246,10 +253,12 @@ export default function Gallery({ lang, onProgress, onOpen, paused = false }: Ga
                 type="button"
                 tabIndex={isClone ? -1 : 0}
                 onClick={() => {
-                  if (dragDistRef.current < 6) onOpen?.(index);
+                  if (dragDistRef.current < 6) {
+                    router.push(`/work/${item.slug}`, { transitionTypes: ["nav-forward"] });
+                  }
                 }}
-                aria-label={`Open ${item.label[lang]}`}
-                className={`${isInitialVisible ? "animate-panel-in " : ""}relative block aspect-[4/5] h-[min(60svh,92vw)] cursor-[inherit] overflow-hidden bg-champagne outline-none focus-visible:ring-2 focus-visible:ring-crimson md:h-[min(64svh,34.5vw)]`}
+                aria-label={`${ui.openPrefix}${item.label[lang]}`}
+                className={`${isInitialVisible ? "animate-panel-in " : ""}relative block aspect-[4/5] h-[min(54svh,94vw)] cursor-[inherit] overflow-hidden bg-champagne outline-none focus-visible:ring-2 focus-visible:ring-crimson md:h-[min(64svh,34.5vw)]`}
                 style={isInitialVisible ? { animationDelay: `${60 + index * 70}ms` } : undefined}
               >
                 <div

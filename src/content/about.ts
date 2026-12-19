@@ -1,23 +1,7 @@
-export const languages = ["ID", "JP", "EN"] as const;
+export const languages = ["JP", "ID"] as const;
 export type Language = (typeof languages)[number];
 
 export const aboutContent = {
-  EN: {
-    title: "About Nanako",
-    kanji: "柴崎七虹",
-    lead: "Born in Japan with an acting foundation, finding her warmest creative sanctuary in the heart of Indonesia.",
-    whoTitle: "Who She Is",
-    whoText:
-      "Trained in acting in Japan, Nanako brings genuine artistry and warmth to every encounter. To connect directly and intimately with fans, she learned to speak Bahasa Indonesia fluently—frequently delighting audiences by weaving in regional dialects like Javanese, Sundanese, and Balinese during conversations.",
-    whyTitle: "Why Indonesia",
-    whyText:
-      "Her bond with Indonesia is deeply rooted in family: she first set foot in Bali at just two years old, inspired by her mother's enduring love for the island. Years later, nightly TikTok LIVE broadcasts opened up a spontaneous space where Indonesian viewers embraced her with open arms. Moved by this warmth, she is dedicated to giving back by serving as a creative bridge between Japan and Indonesia.",
-    relatableTitle: "Everyday Connection & Comfort Foods",
-    relatableText:
-      "Down-to-earth and relatable, Nanako is an ardent lover of Indonesian street food—especially crisp tahu isi with fresh raw chilies, freshly fried tempe mendoan with sweet soy chili dip, and rich martabak manis. Her genuine connection shone brightest during her 1-month Ramadan fasting vlog challenge, where she observed the full 30 days of fasting alongside her community from Sahur to Iftar.",
-    quote:
-      "“Language isn't merely words; it is warmth and shared laughter. Bridging Japan and Indonesia is my lifelong joy.”",
-  },
   ID: {
     title: "Tentang Nanako",
     kanji: "柴崎七虹",

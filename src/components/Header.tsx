@@ -5,29 +5,29 @@ import type { Ref } from "react";
 import type { Language } from "@/content/about";
 
 const LANG_OPTIONS: { id: Language; short: string; name: string }[] = [
-  { id: "JP", short: "JP", name: "日本語 (Japan)" },
+  { id: "JP", short: "JP", name: "日本語" },
   { id: "ID", short: "ID", name: "Bahasa Indonesia" },
-  { id: "EN", short: "EN", name: "English" },
 ];
 
 const HEADER_COPY: Record<
   Language,
-  { menu: string; contact: string; close: string }
+  { menu: string; contact: string; close: string; homeAria: string; langAria: string; navAria: string }
 > = {
-  EN: {
-    menu: "Menu",
-    contact: "Contact",
-    close: "Close",
-  },
   JP: {
     menu: "メニュー",
     contact: "お問い合わせ",
     close: "閉じる",
+    homeAria: "柴崎七虹 — ホーム",
+    langAria: "言語切り替え",
+    navAria: "メインナビゲーション",
   },
   ID: {
     menu: "Menu",
     contact: "Kontak",
     close: "Tutup",
+    homeAria: "Nanako Shibasaki — Beranda",
+    langAria: "Pilihan Bahasa",
+    navAria: "Navigasi Utama",
   },
 };
 
@@ -35,6 +35,7 @@ type HeaderProps = {
   lang: Language;
   onLang: (lang: Language) => void;
   overlayOpen: boolean;
+  surface?: "ivory" | "champagne";
   onHome: () => void;
   onMenu: () => void;
   onContact: () => void;
@@ -46,6 +47,7 @@ export default function Header({
   lang,
   onLang,
   overlayOpen,
+  surface = "ivory",
   onHome,
   onMenu,
   onContact,
@@ -54,24 +56,20 @@ export default function Header({
 }: HeaderProps) {
   const t = HEADER_COPY[lang];
 
-  const cycleLang = () => {
-    const idx = LANG_OPTIONS.findIndex((o) => o.id === lang);
-    onLang(LANG_OPTIONS[(idx + 1) % LANG_OPTIONS.length].id);
-  };
-
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={`fixed inset-x-0 top-0 z-50 backdrop-blur-md transition-colors duration-500 ${
-        overlayOpen ? "bg-champagne/85" : "bg-ivory/75"
+        overlayOpen || surface === "champagne" ? "bg-champagne/85" : "bg-ivory/75"
       }`}
     >
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-[clamp(1rem,2.2vw,2.25rem)] py-[clamp(0.7rem,1.15vw,1.1rem)] md:gap-6">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-[clamp(0.85rem,2.2vw,2.25rem)] py-[clamp(0.7rem,1.15vw,1.1rem)] md:gap-6">
         {/* Left: Hanko vertical seal + Editorial serif name lockup */}
         <Link
           href="/"
+          transitionTypes={["nav-back"]}
           onClick={onHome}
-          className="animate-fade-up group inline-flex items-center gap-2.5 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson sm:gap-3.5"
-          style={{ animationDelay: "0ms" }}
+          className="group inline-flex items-center gap-2.5 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson sm:gap-3.5"
         >
           <span
             aria-hidden
@@ -93,10 +91,10 @@ export default function Header({
         {/* Center: Sculptural Atelier Monogram Crest */}
         <Link
           href="/"
+          transitionTypes={["nav-back"]}
           onClick={onHome}
-          aria-label="Nanako Shibasaki — home"
-          className="animate-fade-up group relative inline-flex items-center justify-center gap-2 justify-self-center rounded-full border border-burgundy/20 bg-ivory/80 px-[clamp(0.9rem,1.4vw,1.5rem)] py-[clamp(0.2rem,0.35vw,0.38rem)] transition-all duration-500 hover:border-crimson/60 hover:bg-champagne/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
-          style={{ animationDelay: "80ms" }}
+          aria-label={t.homeAria}
+          className="group relative inline-flex items-center justify-center gap-2 justify-self-center rounded-full border border-burgundy/20 bg-ivory/80 px-[clamp(0.65rem,1.4vw,1.5rem)] py-[clamp(0.2rem,0.35vw,0.38rem)] transition-all duration-500 hover:border-crimson/60 hover:bg-champagne/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
         >
           <span
             aria-hidden
@@ -116,14 +114,13 @@ export default function Header({
           />
         </Link>
 
-        {/* Right: Translation Switcher (JP / ID / EN) + Editorial Nav + Astrolabe Dial */}
-        <div className="flex items-center justify-end gap-[clamp(0.65rem,1.6vw,1.85rem)] justify-self-end">
-          {/* Desktop / Tablet Segmented Translation Switcher */}
+        {/* Right: Translation Switcher (JP / ID) + Editorial Nav + Astrolabe Dial */}
+        <div className="flex items-center justify-end gap-2 justify-self-end md:gap-[clamp(0.65rem,1.6vw,1.85rem)]">
+          {/* Segmented Translation Switcher */}
           <div
             role="group"
-            aria-label="Language"
-            className="animate-fade-up hidden items-center rounded-full border border-burgundy/20 bg-ivory/70 p-0.5 font-mono text-[clamp(0.64rem,0.6rem+0.15vw,0.74rem)] leading-none tracking-[0.12em] md:inline-flex"
-            style={{ animationDelay: "160ms" }}
+            aria-label={t.langAria}
+            className="inline-flex shrink-0 items-center rounded-full border border-burgundy/20 bg-ivory/70 p-0.5 font-mono text-[0.58rem] leading-none tracking-[0.06em] md:text-[clamp(0.64rem,0.6rem+0.15vw,0.74rem)] md:tracking-[0.12em]"
           >
             {LANG_OPTIONS.map((option) => {
               const active = lang === option.id;
@@ -135,7 +132,7 @@ export default function Header({
                   aria-pressed={active}
                   aria-label={option.name}
                   title={option.name}
-                  className={`rounded-full px-2.5 py-1.5 uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson ${
+                  className={`rounded-full px-1.5 py-1 uppercase transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson md:px-2.5 md:py-1.5 ${
                     active
                       ? "bg-burgundy text-ivory"
                       : "text-burgundy/65 hover:text-crimson"
@@ -147,22 +144,10 @@ export default function Header({
             })}
           </div>
 
-          {/* Compact Mobile Language Cycle Button */}
-          <button
-            type="button"
-            onClick={cycleLang}
-            aria-label={`Switch language (current: ${lang})`}
-            className="animate-fade-up inline-flex items-center rounded-full border border-burgundy/25 bg-ivory/75 px-2 py-1 font-mono text-[0.65rem] uppercase leading-none tracking-[0.12em] text-burgundy transition-colors hover:border-crimson hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson md:hidden"
-            style={{ animationDelay: "160ms" }}
-          >
-            {lang}
-          </button>
-
           {/* Primary Navigation */}
           <nav
-            aria-label="Primary"
-            className="animate-fade-up flex items-center gap-[clamp(0.75rem,1.3vw,1.5rem)]"
-            style={{ animationDelay: "220ms" }}
+            aria-label={t.navAria}
+            className="flex items-center gap-[clamp(0.75rem,1.3vw,1.5rem)]"
           >
             {overlayOpen ? (
               <button
@@ -201,7 +186,7 @@ export default function Header({
                 <button
                   type="button"
                   onClick={onContact}
-                  className="header-nav-link group inline-flex items-baseline gap-1.5 py-1 leading-none transition-colors duration-300 hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
+                  className="header-nav-link group hidden items-baseline gap-1.5 py-1 leading-none transition-colors duration-300 hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson md:inline-flex"
                 >
                   <span className="hidden font-mono text-[0.6rem] tracking-[0.1em] text-crimson/65 transition-colors group-hover:text-crimson sm:inline">
                     02
@@ -216,8 +201,7 @@ export default function Header({
 
           {/* Astrolabe Scroll Dial: inner crimson bead orbits as the gallery moves */}
           <div
-            className="animate-fade-up relative hidden size-[clamp(2.75rem,2.35rem+1.1vw,3.6rem)] shrink-0 items-center justify-center md:flex"
-            style={{ animationDelay: "300ms" }}
+            className="relative hidden size-[clamp(2.75rem,2.35rem+1.1vw,3.6rem)] shrink-0 items-center justify-center md:flex"
             aria-hidden
           >
             <svg

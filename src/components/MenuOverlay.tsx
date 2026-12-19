@@ -1,43 +1,62 @@
 "use client";
 
+import Link from "next/link";
 import { aboutContent, languages, type Language } from "@/content/about";
+import { contactEmail, socialPlatforms } from "@/content/profile";
+import { workItems } from "@/content/work";
 import CollaborationForm from "@/components/CollaborationForm";
+import AudienceSnapshot from "@/components/AudienceSnapshot";
+import PressKit from "@/components/PressKit";
 
-export type OverlaySection = "work" | "about" | "contact";
+export type OverlaySection = "work" | "about" | "media-kit" | "contact";
 
 type MenuOverlayProps = {
   lang: Language;
   onLang: (l: Language) => void;
   section: OverlaySection;
   onSection: (s: OverlaySection) => void;
-  onSelectWork: (index: number) => void;
+  onSelectWork: () => void;
   onClose: () => void;
 };
 
 const OVERLAY_COPY: Record<
   Language,
-  { selectedWork: string; viewGallery: string; work: string; about: string; contact: string }
+  {
+    selectedWork: string;
+    viewGallery: string;
+    work: string;
+    about: string;
+    mediaKit: string;
+    mediaKitHeading: string;
+    contact: string;
+    menuAria: string;
+    sectionsAria: string;
+    socialAria: string;
+  }
 > = {
-  EN: {
-    selectedWork: "Selected Work",
-    viewGallery: "View Gallery",
-    work: "Work",
-    about: "About",
-    contact: "Contact",
-  },
   JP: {
     selectedWork: "作品一覧",
     viewGallery: "ギャラリーを見る",
-    work: "Work",
-    about: "About",
-    contact: "Contact",
+    work: "作品",
+    about: "紹介",
+    mediaKit: "媒体資料",
+    mediaKitHeading: "メディアキット・プレス",
+    contact: "問合せ",
+    menuAria: "メニュー",
+    sectionsAria: "セクション",
+    socialAria: "公式SNS",
   },
   ID: {
     selectedWork: "Karya Pilihan",
     viewGallery: "Lihat Galeri",
     work: "Karya",
     about: "Tentang",
+    mediaKit: "Media Kit",
+    mediaKitHeading: "Media Kit & Pers",
     contact: "Kontak",
+    menuAria: "Menu",
+    sectionsAria: "Bagian",
+    socialAria: "Profil Sosial",
   },
 };
 
@@ -49,7 +68,6 @@ const WORK_CATEGORIES: {
   {
     id: "content-creation",
     label: {
-      EN: "Content Creation & Storytelling",
       JP: "コンテンツ制作・ストーリーテリング",
       ID: "Kreasi Konten & Penceritaan",
     },
@@ -58,7 +76,6 @@ const WORK_CATEGORIES: {
   {
     id: "event",
     label: {
-      EN: "Event",
       JP: "イベント",
       ID: "Acara & Event",
     },
@@ -67,7 +84,6 @@ const WORK_CATEGORIES: {
   {
     id: "media-entertainment",
     label: {
-      EN: "Media & Entertainment Appearances",
       JP: "メディア・エンターテインメント出演",
       ID: "Penampilan Media & Hiburan",
     },
@@ -76,19 +92,11 @@ const WORK_CATEGORIES: {
   {
     id: "brand-collaborations",
     label: {
-      EN: "Brand Collaborations & Campaigns",
       JP: "ブランドコラボレーション・キャンペーン",
       ID: "Kolaborasi Merek & Kampanye",
     },
     workIndex: 2,
   },
-];
-
-// TODO: replace with Nanako's real contact details.
-const contacts = [
-  { label: "Email", value: "hello@nanako.jp", href: "mailto:hello@nanako.jp" },
-  { label: "Instagram", value: "@nanako", href: "https://instagram.com" },
-  { label: "TikTok", value: "@nanako", href: "https://tiktok.com" },
 ];
 
 export default function MenuOverlay({
@@ -101,6 +109,21 @@ export default function MenuOverlay({
 }: MenuOverlayProps) {
   const t = aboutContent[lang];
   const ui = OVERLAY_COPY[lang];
+
+  const contacts = [
+    {
+      label: contactEmail.label[lang],
+      value: contactEmail.value,
+      href: contactEmail.href,
+      meta: undefined as string | undefined,
+    },
+    ...socialPlatforms.map((p) => ({
+      label: p.name,
+      value: p.handle,
+      href: p.href,
+      meta: p.followers,
+    })),
+  ];
 
   const nav: { id: OverlaySection; label: string; jp: string; stroke: string }[] = [
     {
@@ -116,6 +139,12 @@ export default function MenuOverlay({
       stroke: "M 4 11 C 62 16, 148 3, 217 12",
     },
     {
+      id: "media-kit",
+      label: ui.mediaKit,
+      jp: "資料",
+      stroke: "M 3 12 C 66 5, 142 15, 216 9",
+    },
+    {
       id: "contact",
       label: ui.contact,
       jp: "連絡",
@@ -127,11 +156,11 @@ export default function MenuOverlay({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Menu"
+      aria-label={ui.menuAria}
       className="animate-overlay-in fixed inset-0 z-40 overflow-y-auto bg-champagne"
     >
       <div className="grid min-h-full grid-cols-1 gap-12 px-[18px] pb-10 pt-32 md:grid-cols-[29fr_56fr_15fr] md:px-[clamp(16px,1.1vw,22px)] md:pt-[22svh]">
-        <ul role="tablist" aria-label="Sections" className="flex flex-col gap-3 md:gap-4">
+        <ul role="tablist" aria-label={ui.sectionsAria} className="flex flex-col gap-3 md:gap-4">
           {nav.map((n, i) => {
             const active = section === n.id;
             return (
@@ -182,7 +211,7 @@ export default function MenuOverlay({
                     }`}
                   >
                     <span className="tabular-nums">0{i + 1}</span>
-                    {active && <span className="mt-0.5">{n.jp}</span>}
+                    {active && lang !== "JP" && <span className="mt-0.5">{n.jp}</span>}
                   </span>
                 </button>
               </li>
@@ -220,9 +249,10 @@ export default function MenuOverlay({
                     className="animate-fade-up border-t border-rose-gold last:border-b"
                     style={{ animationDelay: `${340 + i * 50}ms` }}
                   >
-                    <button
-                      type="button"
-                      onClick={() => onSelectWork(item.workIndex)}
+                    <Link
+                      href={`/work/${workItems[item.workIndex].slug}`}
+                      transitionTypes={["nav-forward"]}
+                      onClick={onSelectWork}
                       className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
                     >
                       <span className="flex items-baseline gap-4">
@@ -239,7 +269,7 @@ export default function MenuOverlay({
                       >
                         →
                       </span>
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -268,11 +298,37 @@ export default function MenuOverlay({
                 ))}
               </div>
               <p
-                className="animate-fade-up mb-10 text-[22px] leading-[1.2] tracking-[-0.01em] md:text-[clamp(20px,1.8vw,36px)]"
+                className="animate-fade-up mb-8 text-[22px] leading-[1.2] tracking-[-0.01em] md:text-[clamp(20px,1.8vw,36px)]"
                 style={{ animationDelay: "420ms" }}
               >
                 {t.lead}
               </p>
+              <nav
+                aria-label={ui.socialAria}
+                className="animate-fade-up mb-10 border-y border-rose-gold py-4"
+                style={{ animationDelay: "460ms" }}
+              >
+                <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] md:text-[12px]">
+                  {socialPlatforms.map((platform) => (
+                    <li key={platform.id}>
+                      <a
+                        href={platform.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-baseline gap-1.5 text-burgundy/85 transition-colors hover:text-crimson focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crimson"
+                      >
+                        <span>{platform.name}</span>
+                        <span className="text-burgundy/45 tabular-nums transition-colors group-hover:text-crimson/70">
+                          {platform.followers}
+                        </span>
+                        <span aria-hidden className="text-[10px] opacity-55">
+                          ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
               {[
                 [t.whoTitle, t.whoText],
                 [t.whyTitle, t.whyText],
@@ -301,6 +357,43 @@ export default function MenuOverlay({
             </>
           )}
 
+          {section === "media-kit" && (
+            <div className="flex flex-col gap-10">
+              <div
+                className="animate-fade-up flex items-center justify-between text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]"
+                style={{ animationDelay: "300ms" }}
+              >
+                <span className="opacity-60">{ui.mediaKitHeading}</span>
+                <div className="flex gap-3">
+                  {languages.map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      onClick={() => onLang(l)}
+                      className={
+                        l === lang
+                          ? "text-crimson underline underline-offset-4"
+                          : "opacity-50 transition-colors hover:text-crimson hover:opacity-100"
+                      }
+                    >
+                      {l}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="animate-fade-up" style={{ animationDelay: "360ms" }}>
+                <AudienceSnapshot
+                  lang={lang}
+                  onRequestRateCard={() => onSection("contact")}
+                  onNavigate={onSelectWork}
+                />
+              </div>
+              <div className="animate-fade-up" style={{ animationDelay: "430ms" }}>
+                <PressKit lang={lang} />
+              </div>
+            </div>
+          )}
+
           {section === "contact" && (
             <>
               <ul className="flex flex-col">
@@ -316,8 +409,13 @@ export default function MenuOverlay({
                       rel="noreferrer"
                       className="group flex items-baseline justify-between gap-6"
                     >
-                      <span className="text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]">
-                        {c.label}
+                      <span className="flex items-baseline gap-2.5 text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]">
+                        <span>{c.label}</span>
+                        {c.meta && (
+                          <span className="font-mono text-[11px] tabular-nums opacity-50">
+                            {c.meta}
+                          </span>
+                        )}
                       </span>
                       <span className="text-[22px] tracking-[-0.01em] transition-colors group-hover:text-crimson md:text-[clamp(20px,1.8vw,36px)]">
                         {c.value}

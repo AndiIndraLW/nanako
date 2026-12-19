@@ -4,32 +4,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Header from "@/components/Header";
 import Gallery from "@/components/Gallery";
 import MenuOverlay, { type OverlaySection } from "@/components/MenuOverlay";
-import Lightbox from "@/components/Lightbox";
-import type { Language } from "@/content/about";
-import { workItems } from "@/content/work";
+import MobileHeroIntro from "@/components/MobileHeroIntro";
+import PageTransition from "@/components/PageTransition";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Home() {
-  const [lang, setLang] = useState<Language>("EN");
+  const { lang, setLang } = useLanguage();
   const [menu, setMenu] = useState<OverlaySection | null>(null);
-  const [lightbox, setLightbox] = useState<number | null>(null);
   const [visitKey, setVisitKey] = useState(0);
   const dialRef = useRef<HTMLSpanElement>(null);
 
-  const overlayOpen = menu !== null || lightbox !== null;
+  const overlayOpen = menu !== null;
 
   const goHome = useCallback(() => {
     setMenu(null);
-    setLightbox(null);
     setVisitKey((k) => k + 1);
   }, []);
-
-  const close = useCallback(() => {
-    if (menu !== null) {
-      goHome();
-      return;
-    }
-    setLightbox(null);
-  }, [menu, goHome]);
 
   const onProgress = useCallback((p: number) => {
     if (dialRef.current) dialRef.current.style.transform = `rotate(${p * 360}deg)`;
@@ -37,14 +27,11 @@ export default function Home() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (lightbox !== null && e.key === "ArrowRight") setLightbox((lightbox + 1) % workItems.length);
-      if (lightbox !== null && e.key === "ArrowLeft")
-        setLightbox((lightbox - 1 + workItems.length) % workItems.length);
+      if (e.key === "Escape" && menu !== null) goHome();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [close, lightbox]);
+  }, [menu, goHome]);
 
   useEffect(() => {
     const onPageShow = (e: PageTransitionEvent) => {
@@ -55,43 +42,44 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative flex h-svh w-full flex-col justify-end overflow-hidden pb-[max(14px,2svh)]">
-      <h1 className="sr-only">Nanako Shibasaki — Selected work</h1>
+    <PageTransition>
+      <main className="relative flex h-svh w-full flex-col justify-between overflow-hidden pt-[clamp(4.25rem,9.5svh,5.25rem)] pb-[max(14px,2svh)] md:justify-end md:pt-0">
+        <h1 className="sr-only">
+          {lang === "JP" ? "柴崎七虹 — 作品一覧" : "Nanako Shibasaki — Karya Pilihan"}
+        </h1>
 
-      <Header
-        key={`header-${visitKey}`}
-        lang={lang}
-        onLang={setLang}
-        overlayOpen={overlayOpen}
-        onHome={goHome}
-        onMenu={() => setMenu("work")}
-        onContact={() => setMenu("contact")}
-        onClose={close}
-        dialRef={dialRef}
-      />
-
-      <Gallery
-        key={`gallery-${visitKey}`}
-        lang={lang}
-        onProgress={onProgress}
-        onOpen={setLightbox}
-        paused={overlayOpen}
-      />
-
-      {menu !== null && (
-        <MenuOverlay
+        <Header
+          key={`header-${visitKey}`}
           lang={lang}
           onLang={setLang}
-          section={menu}
-          onSection={setMenu}
-          onSelectWork={(i) => {
-            setMenu(null);
-            setLightbox(i);
-          }}
+          overlayOpen={overlayOpen}
+          onHome={goHome}
+          onMenu={() => setMenu("work")}
+          onContact={() => setMenu("contact")}
           onClose={goHome}
+          dialRef={dialRef}
         />
-      )}
-      {lightbox !== null && <Lightbox lang={lang} index={lightbox} onIndex={setLightbox} />}
-    </main>
+
+        <MobileHeroIntro key={`mobile-intro-${visitKey}`} lang={lang} />
+
+        <Gallery
+          key={`gallery-${visitKey}`}
+          lang={lang}
+          onProgress={onProgress}
+          paused={overlayOpen}
+        />
+
+        {menu !== null && (
+          <MenuOverlay
+            lang={lang}
+            onLang={setLang}
+            section={menu}
+            onSection={setMenu}
+            onSelectWork={() => setMenu(null)}
+            onClose={goHome}
+          />
+        )}
+      </main>
+    </PageTransition>
   );
 }

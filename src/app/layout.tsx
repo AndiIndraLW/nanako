@@ -5,6 +5,7 @@ import {
   Pinyon_Script,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -32,18 +33,20 @@ const signature = Pinyon_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Nanako Shibasaki",
+  title: "柴崎七虹 · Nanako Shibasaki",
   description:
-    "Nanako Shibasaki — creative direction, modeling & visual storytelling between Japan and Indonesia.",
+    "柴崎七虹（Nanako Shibasaki）— 日本とインドネシアを繋ぐクリエイティブディレクション・モデル・ビジュアル表現。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ja"
       className={`${plusJakarta.variable} ${cormorant.variable} ${dmMono.variable} ${signature.variable} h-full antialiased`}
     >
-      <body className="h-full">{children}</body>
+      <body className="h-full">
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }
