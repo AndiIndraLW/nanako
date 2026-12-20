@@ -35,23 +35,23 @@ export const socialPlatforms: SocialPlatform[] = [
   {
     id: "tiktok",
     name: "TikTok",
-    handle: "@nanakoshibasaki",
-    href: "https://tiktok.com/@nanakoshibasaki",
-    followers: "1.2M",
+    handle: "@nanako75_official",
+    href: "https://www.tiktok.com/@nanako75_official",
+    followers: "1.8M",
   },
   {
     id: "instagram",
     name: "Instagram",
-    handle: "@nanakoshibasaki",
-    href: "https://instagram.com/nanakoshibasaki",
-    followers: "380K",
+    handle: "@nanako75_official",
+    href: "https://www.instagram.com/nanako75_official/",
+    followers: "521K",
   },
   {
     id: "youtube",
     name: "YouTube",
-    handle: "@nanakoshibasaki",
-    href: "https://youtube.com/@nanakoshibasaki",
-    followers: "140K",
+    handle: "@nanako75_official",
+    href: "https://www.youtube.com/@nanako75_official",
+    followers: "263K",
   },
 ];
 
@@ -102,8 +102,8 @@ export const audienceMetrics = {
 
 export const pressKitContent = {
   shortBio: {
-    ID: "Nanako Shibasaki (柴崎七虹) adalah kreator, model, dan aktris asal Jepang yang menjembatani budaya Jepang dan Indonesia melalui penceritaan visual, fesyen, serta kehangatan keseharian. Berlatar belakang seni peran di Jepang dan fasih berbahasa Indonesia—termasuk logat Jawa, Sunda, dan Bali—ia terhubung dengan lebih dari 1,7 juta pengikut di TikTok, Instagram, dan YouTube.",
-    JP: "柴崎七虹（Nanako Shibasaki）は、日本での演技経験を基盤に、ファッションや日常の温かなストーリーテリングを通じて日本とインドネシアを繋ぐクリエイター・モデル。流暢なインドネシア語に加え、ジャワ語・スンダ語・バリ語も交えた親密な発信で、TikTok・Instagram・YouTubeの総フォロワー数は170万人を超える。",
+    ID: "Nanako Shibasaki (柴崎七虹) adalah kreator, model, dan aktris asal Jepang yang menjembatani budaya Jepang dan Indonesia melalui penceritaan visual, fesyen, serta kehangatan keseharian. Berlatar belakang seni peran di Jepang dan fasih berbahasa Indonesia—termasuk logat Jawa, Sunda, dan Bali—ia terhubung dengan lebih dari 2,5 juta pengikut di TikTok, Instagram, dan YouTube.",
+    JP: "柴崎七虹（Nanako Shibasaki）は、日本での演技経験を基盤に、ファッションや日常の温かなストーリーテリングを通じて日本とインドネシアを繋ぐクリエイター・モデル。流暢なインドネシア語に加え、ジャワ語・スンダ語・バリ語も交えた親密な発信で、TikTok・Instagram・YouTubeの総フォロワー数は250万人を超える。",
   } satisfies Record<Language, string>,
   photos: [
     {
