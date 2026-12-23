@@ -21,15 +21,42 @@ export type PressPhoto = {
   orientation: "portrait" | "editorial";
 };
 
-// TODO: Replace placeholder handles, email, and audience metrics with Nanako's live analytics.
-export const contactEmail = {
-  label: {
-    JP: "メール",
-    ID: "Email",
-  } satisfies Record<Language, string>,
-  value: "hello@nanako.jp",
-  href: "mailto:hello@nanako.jp",
+export type ContactEmail = {
+  id: "indonesia" | "japan";
+  label: Record<Language, string>;
+  region: Record<Language, string>;
+  value: string;
+  href: string;
 };
+
+export const contactEmails: ContactEmail[] = [
+  {
+    id: "indonesia",
+    label: {
+      JP: "メール",
+      ID: "Email",
+    },
+    region: {
+      JP: "インドネシア (Prita)",
+      ID: "INDONESIA (Prita)",
+    },
+    value: "nanako.forindonesia@gmail.com",
+    href: "mailto:nanako.forindonesia@gmail.com",
+  },
+  {
+    id: "japan",
+    label: {
+      JP: "メール",
+      ID: "Email",
+    },
+    region: {
+      JP: "日本 (堀内)",
+      ID: "JAPAN (堀内)",
+    },
+    value: "nanairo.071020@mabullz.com",
+    href: "mailto:nanairo.071020@mabullz.com",
+  },
+];
 
 export const socialPlatforms: SocialPlatform[] = [
   {

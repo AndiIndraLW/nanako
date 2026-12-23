@@ -321,9 +321,6 @@ export default function WorkDetail({ index }: WorkDetailProps) {
                     </div>
                   )}
                 </div>
-                <figcaption className="mt-2.5 w-0 min-w-full text-[12px] leading-snug text-burgundy/70 md:text-[13px]">
-                  {media.alt[lang]}
-                </figcaption>
               </figure>
             ))}
           </div>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Language } from "@/content/about";
-import { contactEmail, socialPlatforms } from "@/content/profile";
+import { contactEmails, socialPlatforms } from "@/content/profile";
 import AboutNanakoView from "@/components/AboutNanakoView";
 import CollaborationForm from "@/components/CollaborationForm";
 
@@ -91,13 +91,15 @@ export default function MenuOverlay({
   const ui = OVERLAY_COPY[lang];
 
   const contacts = [
-    {
-      label: contactEmail.label[lang],
-      value: contactEmail.value,
-      href: contactEmail.href,
-      meta: undefined as string | undefined,
-    },
+    ...contactEmails.map((e) => ({
+      key: e.id,
+      label: e.label[lang],
+      value: e.value,
+      href: e.href,
+      meta: e.region[lang],
+    })),
     ...socialPlatforms.map((p) => ({
+      key: p.id,
       label: p.name,
       value: p.handle,
       href: p.href,
@@ -248,7 +250,7 @@ export default function MenuOverlay({
               <ul className="flex flex-col">
                 {contacts.map((c, i) => (
                   <li
-                    key={c.label}
+                    key={c.key}
                     className="animate-fade-up border-t border-rose-gold py-5 last:border-b"
                     style={{ animationDelay: `${350 + i * 80}ms` }}
                   >
@@ -256,17 +258,17 @@ export default function MenuOverlay({
                       href={c.href}
                       target={c.href.startsWith("http") ? "_blank" : undefined}
                       rel="noreferrer"
-                      className="group flex items-baseline justify-between gap-6"
+                      className="group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                     >
-                      <span className="flex items-baseline gap-2.5 text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]">
+                      <span className="flex shrink-0 items-baseline gap-2.5 text-[13px] uppercase md:text-[clamp(12px,0.85vw,17px)]">
                         <span>{c.label}</span>
                         {c.meta && (
-                          <span className="font-mono text-[11px] tabular-nums opacity-50">
+                          <span className="font-mono text-[11px] normal-case tabular-nums opacity-50">
                             {c.meta}
                           </span>
                         )}
                       </span>
-                      <span className="text-[22px] tracking-[-0.01em] transition-colors group-hover:text-crimson md:text-[clamp(20px,1.8vw,36px)]">
+                      <span className="break-all text-[20px] tracking-[-0.01em] transition-colors group-hover:text-crimson sm:text-right sm:text-[22px] md:text-[clamp(18px,1.45vw,28px)]">
                         {c.value}
                       </span>
                     </a>

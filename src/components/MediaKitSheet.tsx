@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Language } from "@/content/about";
-import { contactEmail, socialPlatforms } from "@/content/profile";
+import { contactEmails, socialPlatforms } from "@/content/profile";
 import { useLanguage } from "@/context/LanguageContext";
 import Header from "@/components/Header";
 import MenuOverlay, { type OverlaySection } from "@/components/MenuOverlay";
@@ -140,13 +140,22 @@ export default function MediaKitSheet() {
           <h2 className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-crimson/90">
             {t.directContact}
           </h2>
-          <div className="flex flex-wrap items-center justify-between gap-4 text-[14px]">
-            <a
-              href={contactEmail.href}
-              className="font-display text-[22px] text-burgundy underline decoration-rose-gold underline-offset-4 transition-colors hover:text-crimson"
-            >
-              {contactEmail.value}
-            </a>
+          <div className="flex flex-col justify-between gap-6 text-[14px] md:flex-row md:items-end">
+            <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
+              {contactEmails.map((email) => (
+                <li key={email.id} className="flex flex-col gap-0.5">
+                  <span className="font-mono text-[10px] tracking-[0.14em] text-burgundy/55">
+                    {email.region[lang]}
+                  </span>
+                  <a
+                    href={email.href}
+                    className="break-all font-display text-[20px] text-burgundy underline decoration-rose-gold underline-offset-4 transition-colors hover:text-crimson md:text-[22px]"
+                  >
+                    {email.value}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em]">
               {socialPlatforms.map((platform) => (
                 <li key={platform.id}>
